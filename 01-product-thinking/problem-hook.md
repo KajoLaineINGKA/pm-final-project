@@ -1,7 +1,7 @@
 # Problem Hook & Value Proposition (Module 1)
 
 ## Responses
-**Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):
+** Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):
 ** StreamLine
 
 **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:
