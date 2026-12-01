@@ -6,7 +6,8 @@
 
 ## Finalized product hypothesis
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+Based on our research showing that the Overwhelmed Evening Browser scrolls for twenty minutes and gives up, and on data showing only 29% of visitors reach playback while Month 1 is our biggest retention loss, I believe that getting Wanderers from opening the app to watching something within five minutes, through Spotlight curation, mood browsing, working search and muted trailers, will reduce Month 1 churn in our largest segment. I expect this to show up as a 20% relative increase in Wanderers' visit-to-play rate (about 29% → 35%). I will protect Power User sessions per week and will make a go/no-go decision after a 6-week controlled test on new sign-ups.
+
 
 ## Success metrics
 
