@@ -1,9 +1,20 @@
 # Spotlight: Future-State Journey
 
-**Persona:** The Overwhelmed Evening Browser. A casual viewer who opens the app at the end of the day to relax, not to do research.
-**Goal:** Find something that fits tonight's mood within a few minutes.
-**Strategy:** Restore brand authority and win back users by putting human-led curation and restoration ahead of mass-market scale.
-**Value proposition:** For subscribers overwhelmed by choice, Spotlight puts a small, high-quality, curated selection front and center and retires the least-watched, lowest-quality titles. Finding something worth watching then takes minutes instead of a twenty-minute scroll.
+**Persona:** 
+
+The Overwhelmed Evening Browser. A casual viewer who opens the app at the end of the day to relax, not to do research.
+
+**Goal:** 
+
+Find something that fits tonight's mood within a few minutes.
+
+**Strategy:** 
+
+Restore brand authority and win back users by putting human-led curation and restoration ahead of mass-market scale.
+
+**Value proposition:** 
+
+For subscribers overwhelmed by choice, Spotlight puts a small, high-quality, curated selection front and center and retires the least-watched, lowest-quality titles. Finding something worth watching then takes minutes instead of a twenty-minute scroll.
 
 ---
 
