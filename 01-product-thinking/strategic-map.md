@@ -35,6 +35,65 @@ flowchart TD
 
 ---
 
+## 1b. Discovery mind map
+
+Where section 1 starts from the strategy, this view starts from what discovery found: who is struggling, where the experience breaks, what users do instead, and what is still unknown.
+
+```mermaid
+mindmap
+  root((StreamLine discovery))
+    Who is struggling
+      Heavy viewers
+        Scroll 20 minutes then leave
+      Casual viewers
+        Re-watch the same four shows
+      Lapsed subscribers
+        Catalog feels like a warehouse
+      Older focus group
+        Choice makes them anxious
+    Where it breaks
+      Finding
+        Choice overload
+        Search only matches exact titles
+        No mood or occasion browse
+        Repetitive recommendations
+      Trusting
+        Algorithm feels built to keep scrolling
+        Missing human curation
+      Continuing
+        Watchlist does not sync
+        Resume restarts at zero
+      Watching
+        Playback drops on Tizen TVs
+        Slow cold start on older TVs
+        Loud autoplay trailers
+    What users do instead
+      DVD
+      YouTube
+      Competitor curated emails
+      Friends recommendations
+      Re-watching comfort shows
+    Opportunities
+      Curated Tonights picks
+      Mood and occasion browse
+      Single pick for tonight
+      Weekly curated email
+      Diverse recommendations
+      Descriptive search
+    Foundations to protect
+      Watchlist sync
+      Cross device resume
+      Stable playback
+    Unknowns to validate
+      Does completion predict retention
+      How much viewing do low quality titles carry
+      What pruning costs in licensing
+      How big is the churn problem
+      Does curation beat the algorithm
+```
+
+---
+
 ## 2. Strategic frame
 
 | Layer | Definition |
