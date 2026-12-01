@@ -14,5 +14,12 @@ Based on our research showing that the Overwhelmed Evening Browser scrolls for t
 | Metric | Type | Target | Why it matters |
 |---|---|---|---|
 | _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+| **Wanderers' visit-to-play rate** (share of sessions that reach playback within 5 minutes) | Leading indicator (initiative signal) | 29% → 35% (+20% relative) within the 6-week test | It's the first sign the twenty-minute scroll is shrinking, readable in days rather than the month it takes to see churn. If it doesn't move, Month 1 retention won't either. |
+| **Power User sessions per week** | Guardrail (product signal) | Stays at about 4.8, with no more than a 5% drop. Power User churn stays flat. | Power Users are the highest-value segment ($14.20/month). Retiring titles must not take away what they watch, especially the 22% of their viewing that goes to trending titles. |
+
+
+| Metric | Type | Target | Why it matters |
+|---|---|---|---|
+| **Completed viewing sessions per active subscriber per week** (title started and about 80%+ watched) | North-star | +10% for Wanderers against control. Set the baseline from current data. | It measures the value people actually get from the app: evenings that end with something watched. Completion is assumed to predict retention, so this links the initiative to churn and revenue. |
+| **Wanderers' visit-to-play rate** (share of sessions that reach playback within 5 minutes) | Leading indicator (initiative signal) | 29% → 35% (+20% relative) within the 6-week test | It's the first sign the twenty-minute scroll is shrinking, readable in days rather than the month it takes to see churn. If it doesn't move, Month 1 retention won't either. |
+| **Power User sessions per week** | Guardrail (product signal) | Stays at about 4.8, with no more than a 5% drop. Power User churn stays flat. | Power Users are the highest-value segment ($14.20/month). Retiring titles must not take away what they watch, especially the 22% of their viewing that goes to trending titles. |
