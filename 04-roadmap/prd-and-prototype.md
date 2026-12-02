@@ -1,14 +1,17 @@
-# PRD & Prototype Sprint
+# PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · Lab 2.** Repo file `04-roadmap/prd-and-prototype.md` — part of your submission.
-> Do the lab in the **Module 4 · Exercise 2 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It deepens the top feature from your `roadmap-prd-prototype.md` and feeds the **Roadmap, PRD & Prototype** slide of your Module 6 deck.
+## Pick & scope with MoSCoW
+- **The “Now” feature I’m scoping (name + one-line core description):** Spotlight Curated Rail
 
-## Responses
+Every evening, a short, hand-picked list helps the tired viewer go from opening the app to watching something she'll finish within minutes, instead of scrolling for twenty.
+- **My finalized Must-Haves (after overriding the AI):** M1. A single, fixed-length editorial rail of 8–10 titles, managed in the CMS. Editors pick and order it by hand, with no algorithm involved. It has no "See all" link and doesn't scroll forever. A short list with a clear end is the cure for the twenty-minute scroll.; M2. The rail ships on one client platform first: the one with the most Wanderer evening sessions, probably TV. Two engineers can't build it for every client in 3 weeks, and she watches on a TV.; M3. The rail sits below Continue Watching and above the algorithm-driven rows, and no row Power Users rely on gets pushed down or removed. This is the guardrail written as a placement rule.; M4. Rail tiles never autoplay trailer audio. If the rail inherits the current autoplay behaviour, it causes the BUG-1077 problem itself. Turning autoplay off for this rail is enough; the full BUG-1077 fix can come later.; M5. Tiles reuse the existing title tile and open the existing detail page and play flow. The sprint doesn't build new playback or detail screens.; M6. The rail only shows titles she can play. It uses the existing region and entitlement filters, and hides a title automatically when its licence ends. A dead tile in a list of eight hand-picked titles breaks the trust the rail depends on.; M7. Editors choose titles with the primary metric in mind. That means titles that are easy to finish on a weeknight: high completion rates, manageable runtimes, safe bets rather than gambles. A named editorial owner refreshes the rail weekly. This is operations work, not engineering, but without it the rail fails.; M8. A feature flag with a holdout group, and rail-level event tracking: impressions, play starts, completions, and which plays came from the rail. These don't help her directly. I kept them because without them you can't attribute any change in the metric or watch the Power User guardrail, and you can't switch the rail off if those numbers drop.
+- **What I demoted from Must → Should/Won’t, and why:** S1. A one-line reason under each title, written by an editor rather than AI.; S2. Remove titles she has already finished from her copy of the rail.; S3. Runtime shown on each tile.; S4. Show the rail first only to Wanderer-segment viewers.; S5. Let editors schedule when a rail goes live and when it expires
 
-- **The "Now" feature I'm scoping (name + one-line core description):** _(not filled in)_
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won't, and why:** _(not filled in)_
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
-- **Where the prototype revealed a gap in my PRD logic (what I updated):** _(not filled in)_
-- **My shareable prototype URL:** _(not filled in)_
+W1. Any algorithmic personalisation or reordering of what's in the rail (A5). It defeats the premise. The algorithm already failed her.; W2. AI-generated "Why You'll Love This" text (A2). It's costly to get right, and TV remotes don't have hover.; W3. Autoplay previews or a hero video slot in the rail. These are the cause of BUG-1077, not a fix.; W4. A "See all" page or infinite scroll. A list that ends is the feature.; W5. Thumbs-up/down feedback on rail tiles. That's a personalisation loop, which belongs with W1.; W6. Changes to rows Power Users rely on, or retiring any titles. That breaches the guardrail.; W7. Mood entry point (A4), Digest email (A6), Curator profiles (A7), and search fixes (BUG-1080). Each gets its own scope.
+
+## Generate your Simplified PRD
+- **One thing my PRD makes explicit that a vague brief would have missed:** A vague brief would say "build a hand-picked homepage rail". Your PRD says what the rail is for: getting her to finish something tonight, not just to click on something.
+
+## Prompt-to-prototype sprint
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** no time to really dive for this..
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://github.com/KajoLaineINGKA/pm-final-project/blob/main/04-roadmap/spotlight-tv-prototype.html
