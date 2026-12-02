@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Product Roadmap</title>
+<style>
+  :root{
+    --bg:#f5f4f1; --surface:#ffffff; --surface-2:#faf9f6; --ink:#1b1a1f; --muted:#6a6772; --line:#e5e2db;
+    --brand:#e5482f; --brand-soft:#fde9e5;
+    --now:#e5482f; --next:#3567d6; --later:#7d7a87; --cut:#a33b3b;
+    --q-win:#1d7f54;  --q-win-bg:#e1f3ea;
+    --q-bet:#3552cc;  --q-bet-bg:#e5eafb;
+    --q-fill:#9a6200; --q-fill-bg:#fbeed3;
+    --q-pit:#b8352a;  --q-pit-bg:#fbe4e1;
+    --shadow:0 1px 2px rgba(22,20,30,.05),0 6px 18px rgba(22,20,30,.05);
+    --shadow-lift:0 4px 10px rgba(22,20,30,.08),0 14px 34px rgba(22,20,30,.10);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#121116; --surface:#1b1a21; --surface-2:#17161c; --ink:#eeecf2; --muted:#9d99a7; --line:#2d2b35;
+      --brand:#ff6a4f; --brand-soft:rgba(255,106,79,.14);
+      --now:#ff6a4f; --next:#7c9eff; --later:#a29fac; --cut:#ff8a7e;
+      --q-win:#62d39f;  --q-win-bg:rgba(98,211,159,.13);
+      --q-bet:#93a9ff;  --q-bet-bg:rgba(147,169,255,.14);
+      --q-fill:#f1b64c; --q-fill-bg:rgba(241,182,76,.14);
+      --q-pit:#ff8d7f;  --q-pit-bg:rgba(255,141,127,.13);
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+      --shadow-lift:0 10px 30px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1280px; margin:0 auto; padding:32px 24px 64px}
+
+  /* ---------- Header ---------- */
+  header{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:24px}
+  .brand{display:flex; align-items:center; gap:14px}
+  .logo{
+    width:44px; height:44px; border-radius:12px; flex:none;
+    background:linear-gradient(135deg,var(--brand),#ff9a5a); display:grid; place-items:center;
+    box-shadow:0 6px 16px rgba(229,72,47,.3);
+  }
+  .logo svg{width:22px; height:22px}
+  .eyebrow{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+  h1{margin:2px 0 0; font-size:26px; line-height:1.15; letter-spacing:-.02em}
+  .meta{display:flex; flex-wrap:wrap; gap:8px}
+  .pill{
+    display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px;
+    background:var(--surface); border:1px solid var(--line); font-size:13px; color:var(--muted); white-space:nowrap;
+  }
+  .pill b{color:var(--ink); font-weight:600}
+  .dot{width:8px; height:8px; border-radius:50%; display:inline-block}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 14px; margin-bottom:22px;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+  }
+  .search{position:relative; flex:1 1 220px; max-width:320px}
+  .search input{
+    width:100%; padding:8px 12px 8px 34px; border-radius:10px; border:1px solid var(--line);
+    background:var(--surface-2); color:var(--ink); font:inherit; font-size:14px;
+  }
+  .search input:focus{outline:2px solid var(--brand); outline-offset:1px; border-color:transparent}
+  .search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; color:var(--muted)}
+  .legend{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .legend-label{font-size:12px; color:var(--muted); margin-right:2px}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; cursor:pointer;
+    font:600 12.5px/1 inherit; font-family:inherit; border:1px solid transparent; transition:opacity .15s, transform .15s;
+  }
+  .chip .n{font-weight:500; opacity:.75}
+  .chip[aria-pressed="false"]{opacity:.38; filter:grayscale(.6)}
+  .chip:hover{transform:translateY(-1px)}
+  .spacer{flex:1}
+  .btn{
+    padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-2);
+    color:var(--ink); font:500 13px/1 inherit; font-family:inherit; cursor:pointer;
+  }
+  .btn:hover{border-color:var(--muted)}
+
+  /* ---------- Quadrant badge colours ---------- */
+  .q-win {color:var(--q-win);  background:var(--q-win-bg)}
+  .q-bet {color:var(--q-bet);  background:var(--q-bet-bg)}
+  .q-fill{color:var(--q-fill); background:var(--q-fill-bg)}
+  .q-pit {color:var(--q-pit);  background:var(--q-pit-bg)}
+  .q-dot-win{background:var(--q-win)} .q-dot-bet{background:var(--q-bet)}
+  .q-dot-fill{background:var(--q-fill)} .q-dot-pit{background:var(--q-pit)}
+
+  /* ---------- Lanes ---------- */
+  .board{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; align-items:start}
+  @media (max-width:900px){ .board{grid-template-columns:1fr} }
+  .lane{
+    background:var(--surface-2); border:1px solid var(--line); border-radius:calc(var(--radius) + 4px);
+    padding:14px; min-height:220px; transition:background .15s, border-color .15s;
+  }
+  .lane.over{border-color:var(--lane-c); background:color-mix(in srgb, var(--lane-c) 7%, var(--surface-2))}
+  .lane[data-lane="now"]{--lane-c:var(--now)}
+  .lane[data-lane="next"]{--lane-c:var(--next)}
+  .lane[data-lane="later"]{--lane-c:var(--later)}
+  .lane[data-lane="cut"]{--lane-c:var(--cut)}
+  .lane-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:2px 4px 12px; margin-bottom:12px; border-bottom:2px solid var(--lane-c)}
+  .lane-title{display:flex; align-items:baseline; gap:10px}
+  .lane-title h2{margin:0; font-size:15px; letter-spacing:.09em; text-transform:uppercase; color:var(--lane-c)}
+  .lane-title span{font-size:13px; color:var(--muted)}
+  .count{font:600 12px/1 inherit; font-family:inherit; color:var(--lane-c); background:color-mix(in srgb, var(--lane-c) 13%, transparent); padding:5px 9px; border-radius:999px}
+  .cards{display:flex; flex-direction:column; gap:12px; min-height:60px}
+  .empty{
+    border:1.5px dashed var(--line); border-radius:12px; padding:18px; text-align:center;
+    color:var(--muted); font-size:13px;
+  }
+  .capacity{font-size:12px; color:var(--muted); margin:-4px 4px 12px; display:flex; align-items:center; gap:6px}
+
+  /* ---------- Cards ---------- */
+  .card{
+    position:relative; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px 12px; box-shadow:var(--shadow); cursor:grab;
+    transition:box-shadow .18s, transform .18s, opacity .18s;
+    border-left:4px solid var(--lane-c);
+  }
+  .card:hover{box-shadow:var(--shadow-lift); transform:translateY(-2px)}
+  .card:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+  .card.dragging{opacity:.45; transform:rotate(-1deg)}
+  .card.drop-before{box-shadow:0 -3px 0 0 var(--lane-c), var(--shadow)}
+  .card.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,100%{box-shadow:var(--shadow)} 20%,60%{box-shadow:0 0 0 3px var(--brand), var(--shadow-lift)}}
+  .card-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px}
+  .cid{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--muted); letter-spacing:.03em}
+  .badge{
+    border:0; border-radius:999px; padding:5px 10px; font:700 11px/1 inherit; font-family:inherit; letter-spacing:.02em;
+    cursor:pointer; display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  }
+  .badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+  .badge:hover{filter:brightness(.96); text-decoration:underline dotted}
+  .card h3{margin:0 0 6px; font-size:16px; line-height:1.3; letter-spacing:-.01em}
+  .why{margin:0; color:var(--muted); font-size:14px; line-height:1.55}
+  .why a{color:var(--brand); font-weight:600; text-decoration:none; border-bottom:1px dashed currentColor; cursor:pointer}
+  .card-foot{display:flex; justify-content:flex-end; margin-top:10px}
+  .move{
+    appearance:none; -webkit-appearance:none; border:1px solid var(--line); background:var(--surface-2); color:var(--muted);
+    font:500 12px/1 inherit; font-family:inherit; padding:5px 22px 5px 9px; border-radius:8px; cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+    background-position:calc(100% - 11px) 50%, calc(100% - 7px) 50%; background-size:4px 4px; background-repeat:no-repeat;
+    opacity:0; transition:opacity .15s;
+  }
+  .card:hover .move,.card:focus-within .move{opacity:1}
+  @media (hover:none){ .move{opacity:1} }
+
+  /* ---------- Cut list ---------- */
+  .cut-section{margin-top:28px}
+  .lane[data-lane="cut"]{min-height:160px}
+  .lane[data-lane="cut"] .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px}
+  .lane[data-lane="cut"] .card{background:var(--surface); border-left-style:dashed}
+  .lane[data-lane="cut"] .card h3{color:var(--muted)}
+  .lane[data-lane="cut"] .card h3::before{content:"✕ "; color:var(--cut); font-weight:700}
+  .lane[data-lane="cut"] .empty{grid-column:1/-1}
+
+  footer{margin-top:28px; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:space-between}
+  kbd{font:11px ui-monospace,Menlo,monospace; padding:1px 5px; border:1px solid var(--line); border-radius:4px; background:var(--surface)}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none;
+    background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:10px; font-size:13.5px; transition:.2s;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  @media print{
+    body{background:#fff}
+    .toolbar,.card-foot,footer .hint{display:none!important}
+    .card{box-shadow:none; break-inside:avoid}
+    .card:hover{transform:none}
+    .lane{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+      </div>
+      <div>
+        <div class="eyebrow">Product Roadmap</div>
+        <h1>StreamLine Spotlight</h1>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="pill">👥 <b>Team</b> 2 engineers + 1 designer</span>
+      <span class="pill" id="summary"></span>
+    </div>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Roadmap controls">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search features or rationale…  ( / )" aria-label="Search features">
+    </label>
+    <div class="legend" id="legend"><span class="legend-label">Quadrant:</span></div>
+    <div class="spacer"></div>
+    <button class="btn" id="copy" title="Copy the roadmap as Markdown">Copy as text</button>
+    <button class="btn" id="print">Print</button>
+    <button class="btn" id="reset" title="Restore the finalised prioritisation">Reset</button>
+  </div>
+
+  <main class="board" id="board"></main>
+
+  <section class="cut-section" id="cut-section"></section>
+
+  <footer>
+    <span>Badges show impact vs. effort: <b>Quick Win</b> (high/low) · <b>Big Bet</b> (high/high) · <b>Fill-in</b> (low/low) · <b>Money Pit</b> (low/high).</span>
+    <span class="hint">Drag cards between lanes · click a badge to change its quadrant · press <kbd>/</kbd> to search. Changes are saved in this browser.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUADS = {
+    win:  { label:"Quick Win", hint:"High impact · Low effort" },
+    bet:  { label:"Big Bet",   hint:"High impact · High effort" },
+    fill: { label:"Fill-in",   hint:"Low impact · Low effort" },
+    pit:  { label:"Money Pit", hint:"Low impact · High effort" }
+  };
+  var QORDER = ["win","bet","fill","pit"];
+
+  var LANES = {
+    now:   { title:"Now",      sub:"3-week sprint" },
+    next:  { title:"Next",     sub:"Following 1–2 sprints" },
+    later: { title:"Later",    sub:"Backlog" },
+    cut:   { title:"Cut List", sub:"Deliberately not building" }
+  };
+  var LORDER = ["now","next","later","cut"];
+
+  var DEFAULTS = [
+    { id:"A1", lane:"now", quad:"win", name:"Spotlight Curated Rail",
+      why:"It gives her a short, trusted list in place of endless algorithm rows, so she spends less time scrolling. It needs a CMS rail and editors, not machine learning." },
+
+    { id:"A2", lane:"next", quad:"fill", name:"‘Why You’ll Love This’ Label",
+      why:"It shows on hover, but she watches on a TV with a remote, where hover barely exists. It also adds more text to read when she’s already overwhelmed, and AI-written reasons need quality checks." },
+    { id:"A4", lane:"next", quad:"bet", name:"Mood-Based Entry Point", xref:"A9",
+      why:"This is the only feature that fixes a known problem directly: there’s no way to browse by mood or occasion (UXR-09). Most of the effort is tagging titles by mood, and you can shrink that a lot (see below)." },
+
+    { id:"A3", lane:"later", quad:"fill", name:"Hidden Gem Badge",
+      why:"A tired viewer wants something she knows is safe, and “few people watched this” signals the opposite. It’s cheap, though, and Power Users may like it." },
+    { id:"A6", lane:"later", quad:"fill", name:"Spotlight Digest Email",
+      why:"It reaches her in her inbox, not when she’s deciding on the sofa at night. It could reuse A1’s picks later." },
+
+    { id:"A5", lane:"cut", quad:"pit", name:"Personalized Spotlight Queue",
+      why:"It’s one more algorithm row, which is exactly what A1 is meant to get around. Her problem is too many choices, not poor personalisation." },
+    { id:"A7", lane:"cut", quad:"pit", name:"Curator Profiles",
+      why:"Following curators is a Power User habit. Building profiles and a follow system takes the whole sprint and doesn’t shorten her twenty minutes." },
+    { id:"A8", lane:"cut", quad:"pit", name:"Watch Party (Spotlight)",
+      why:"She watches alone to unwind. Synced playback and chat is a large build that only helps a sales demo." },
+    { id:"A9", lane:"cut", quad:"pit", name:"Advanced Filter Engine",
+      why:"Filtering by decade and language is research, and she isn’t there to do research. The runtime filter is worth keeping as a mood/occasion option inside A4, for example “under 45 min”." },
+    { id:"A10", lane:"cut", quad:"pit", name:"Offline Download (Spotlight)",
+      why:"She watches at home in the evening. This adds DRM and licensing work and does nothing to help her choose." }
+  ];
+
+  var STORE_KEY = "streamline-spotlight-roadmap-v1";
+  var state = load();
+  var activeQuads = { win:true, bet:true, fill:true, pit:true };
+  var query = "";
+  var dragId = null;
+
+  /* ---------- Persistence ---------- */
+  function clone(a){ return JSON.parse(JSON.stringify(a)); }
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var saved = JSON.parse(raw);
+        if(Array.isArray(saved) && saved.length === DEFAULTS.length) return saved;
+      }
+    }catch(e){}
+    return clone(DEFAULTS);
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  /* ---------- Helpers ---------- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function byId(id){ for(var i=0;i<state.length;i++){ if(state[i].id===id) return state[i]; } return null; }
+  function matches(it){
+    if(!activeQuads[it.quad]) return false;
+    if(!query) return true;
+    var hay = (it.id+" "+it.name+" "+it.why+" "+QUADS[it.quad].label).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+
+  /* ---------- Rendering ---------- */
+  function laneHTML(key){
+    var L = LANES[key];
+    var cap = key === "now"
+      ? '<div class="capacity"><span class="dot" style="background:var(--now)"></span>Capacity: 2 engineers + 1 designer, one sprint</div>'
+      : "";
+    return '<section class="lane" data-lane="'+key+'" aria-label="'+L.title+'">'+
+             '<div class="lane-head"><div class="lane-title"><h2>'+L.title+'</h2><span>'+L.sub+'</span></div>'+
+             '<span class="count" data-count="'+key+'">0</span></div>'+ cap +
+             '<div class="cards" data-drop="'+key+'"></div>'+
+           '</section>';
+  }
+
+  function cardHTML(it){
+    var q = QUADS[it.quad];
+    var why = esc(it.why);
+    if(it.xref){
+      why = why.replace("(see below)", '(<a data-xref="'+it.xref+'" href="#card-'+it.xref+'">see below</a>)');
+    }
+    var opts = LORDER.map(function(k){
+      return '<option value="'+k+'"'+(k===it.lane?" selected":"")+'>'+(k===it.lane?"In ":"Move to ")+LANES[k].title+'</option>';
+    }).join("");
+    return '<article class="card" id="card-'+it.id+'" draggable="true" tabindex="0" data-id="'+it.id+'">'+
+             '<div class="card-top"><span class="cid">'+it.id+'</span>'+
+               '<button class="badge q-'+it.quad+'" data-badge="'+it.id+'" title="'+q.hint+' — click to change">'+q.label+'</button>'+
+             '</div>'+
+             '<h3>'+esc(it.name)+'</h3>'+
+             '<p class="why">'+why+'</p>'+
+             '<div class="card-foot"><select class="move" data-move="'+it.id+'" aria-label="Move '+esc(it.name)+'">'+opts+'</select></div>'+
+           '</article>';
+  }
+
+  function buildShell(){
+    document.getElementById("board").innerHTML = laneHTML("now") + laneHTML("next") + laneHTML("later");
+    document.getElementById("cut-section").innerHTML = laneHTML("cut");
+    var legend = document.getElementById("legend");
+    QORDER.forEach(function(k){
+      var b = document.createElement("button");
+      b.className = "chip q-"+k; b.dataset.quad = k; b.setAttribute("aria-pressed","true");
+      b.title = QUADS[k].hint + " — click to show/hide";
+      legend.appendChild(b);
+    });
+  }
+
+  function render(){
+    LORDER.forEach(function(lane){
+      var box = document.querySelector('[data-drop="'+lane+'"]');
+      var items = state.filter(function(it){ return it.lane === lane; });
+      var visible = items.filter(matches);
+      box.innerHTML = visible.length
+        ? visible.map(cardHTML).join("")
+        : '<div class="empty">'+(items.length ? "No cards match the current filter" : (lane==="cut" ? "Drop a feature here to cut it" : "Drop a feature here"))+'</div>';
+      document.querySelector('[data-count="'+lane+'"]').textContent = items.length;
+    });
+
+    // legend counts
+    document.querySelectorAll(".chip").forEach(function(c){
+      var k = c.dataset.quad;
+      var n = state.filter(function(it){ return it.quad===k; }).length;
+      c.innerHTML = QUADS[k].label + ' <span class="n">'+n+'</span>';
+      c.setAttribute("aria-pressed", activeQuads[k] ? "true" : "false");
+    });
+
+    var building = state.filter(function(it){ return it.lane!=="cut"; }).length;
+    var cut = state.length - building;
+    document.getElementById("summary").innerHTML = '🗺️ <b>'+building+'</b> planned · <b>'+cut+'</b> cut';
+  }
+
+  /* ---------- Moving ---------- */
+  function moveItem(id, lane, beforeId){
+    var idx = -1;
+    for(var i=0;i<state.length;i++){ if(state[i].id===id){ idx=i; break; } }
+    if(idx<0) return;
+    var it = state.splice(idx,1)[0];
+    var prevLane = it.lane;
+    it.lane = lane;
+    var insertAt = state.length;
+    if(beforeId){
+      for(var j=0;j<state.length;j++){ if(state[j].id===beforeId){ insertAt=j; break; } }
+    }else{
+      // after the last item of that lane, to keep lane groups tidy
+      for(var k=state.length-1;k>=0;k--){ if(state[k].lane===lane){ insertAt=k+1; break; } }
+    }
+    state.splice(insertAt,0,it);
+    save(); render();
+    if(prevLane !== lane) toast(it.id+" moved to "+LANES[lane].title);
+  }
+
+  /* ---------- Events ---------- */
+  function wire(){
+    document.addEventListener("click", function(e){
+      var badge = e.target.closest("[data-badge]");
+      if(badge){
+        var it = byId(badge.dataset.badge);
+        it.quad = QORDER[(QORDER.indexOf(it.quad)+1) % QORDER.length];
+        save(); render();
+        var again = document.querySelector('[data-badge="'+it.id+'"]');
+        if(again) again.focus();
+        toast(it.id+" → "+QUADS[it.quad].label);
+        return;
+      }
+      var chip = e.target.closest(".chip");
+      if(chip){
+        var k = chip.dataset.quad;
+        var allOn = QORDER.every(function(q){ return activeQuads[q]; });
+        if(e.altKey || e.metaKey){ // solo
+          QORDER.forEach(function(q){ activeQuads[q] = (q===k); });
+        }else if(allOn){
+          QORDER.forEach(function(q){ activeQuads[q] = (q===k); });
+        }else{
+          activeQuads[k] = !activeQuads[k];
+          if(!QORDER.some(function(q){ return activeQuads[q]; })) QORDER.forEach(function(q){ activeQuads[q]=true; });
+        }
+        render(); return;
+      }
+      var xref = e.target.closest("[data-xref]");
+      if(xref){
+        e.preventDefault();
+        var target = document.getElementById("card-"+xref.dataset.xref);
+        if(!target){ // filtered out: clear filters so it shows
+          query=""; document.getElementById("q").value="";
+          QORDER.forEach(function(q){ activeQuads[q]=true; }); render();
+          target = document.getElementById("card-"+xref.dataset.xref);
+        }
+        if(target){
+          target.scrollIntoView({ behavior:"smooth", block:"center" });
+          target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");
+        }
+      }
+    });
+
+    document.addEventListener("change", function(e){
+      var sel = e.target.closest("[data-move]");
+      if(sel) moveItem(sel.dataset.move, sel.value, null);
+    });
+
+    var q = document.getElementById("q");
+    q.addEventListener("input", function(){ query = q.value.trim().toLowerCase(); render(); });
+    document.addEventListener("keydown", function(e){
+      if(e.key==="/" && document.activeElement!==q && !/input|select|textarea/i.test(document.activeElement.tagName)){
+        e.preventDefault(); q.focus();
+      }else if(e.key==="Escape" && document.activeElement===q){
+        q.value=""; query=""; render(); q.blur();
+      }
+    });
+
+    // Drag & drop
+    document.addEventListener("dragstart", function(e){
+      var card = e.target.closest && e.target.closest(".card");
+      if(!card) return;
+      dragId = card.dataset.id;
+      card.classList.add("dragging");
+      try{ e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed="move"; }catch(err){}
+    });
+    document.addEventListener("dragend", function(){
+      dragId = null;
+      document.querySelectorAll(".dragging,.drop-before").forEach(function(n){ n.classList.remove("dragging","drop-before"); });
+      document.querySelectorAll(".lane.over").forEach(function(n){ n.classList.remove("over"); });
+    });
+    document.addEventListener("dragover", function(e){
+      if(!dragId) return;
+      var lane = e.target.closest && e.target.closest(".lane");
+      if(!lane) return;
+      e.preventDefault();
+      document.querySelectorAll(".lane.over").forEach(function(n){ if(n!==lane) n.classList.remove("over"); });
+      lane.classList.add("over");
+      document.querySelectorAll(".drop-before").forEach(function(n){ n.classList.remove("drop-before"); });
+      var over = e.target.closest(".card");
+      if(over && over.dataset.id !== dragId) over.classList.add("drop-before");
+    });
+    document.addEventListener("dragleave", function(e){
+      var lane = e.target.closest && e.target.closest(".lane");
+      if(lane && !lane.contains(e.relatedTarget)) lane.classList.remove("over");
+    });
+    document.addEventListener("drop", function(e){
+      if(!dragId) return;
+      var lane = e.target.closest && e.target.closest(".lane");
+      if(!lane) return;
+      e.preventDefault();
+      var over = e.target.closest(".card");
+      var beforeId = over && over.dataset.id !== dragId ? over.dataset.id : null;
+      moveItem(dragId, lane.dataset.lane, beforeId);
+    });
+
+    document.getElementById("reset").addEventListener("click", function(){
+      state = clone(DEFAULTS); save();
+      query=""; q.value=""; QORDER.forEach(function(k){ activeQuads[k]=true; });
+      render(); toast("Restored your finalised prioritisation");
+    });
+    document.getElementById("print").addEventListener("click", function(){ window.print(); });
+    document.getElementById("copy").addEventListener("click", function(){
+      var md = "# StreamLine Spotlight · Roadmap\nTeam: 2 engineers + 1 designer\n";
+      LORDER.forEach(function(l){
+        md += "\n## "+LANES[l].title+" ("+LANES[l].sub+")\n";
+        state.filter(function(it){ return it.lane===l; }).forEach(function(it){
+          md += "- **"+it.id+" "+it.name+"** ["+QUADS[it.quad].label+"]: "+it.why+"\n";
+        });
+      });
+      var done = function(){ toast("Roadmap copied as Markdown"); };
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(md).then(done, function(){ fallbackCopy(md); done(); });
+        }else{ fallbackCopy(md); done(); }
+      }catch(err){ fallbackCopy(md); done(); }
+    });
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  buildShell();
+  wire();
+  render();
+})();
+</script>
+</body>
+</html>
