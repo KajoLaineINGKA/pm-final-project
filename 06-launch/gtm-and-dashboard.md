@@ -5,7 +5,7 @@
 | Feature | Spotlight Curated Rail |
 | Goal | Engagement |
 | Launch tier | M, Targeted (pilot). L only after a go decision |
-| Status | Revised after pre-sign-off review. Values in [brackets] must be filled in before sign-off |
+| Status | Revised. Values in [brackets] must be filled in before sign-off |
 
 ## Goal & Audience
 - **Goal:** Engagement. Spotlight sits inside the app she already pays for, so she doesn't need to hear about StreamLine or be sold a subscription. What fails is the step from browsing to pressing play: only 29% of TV sessions reach playback within 5 minutes. The launch works if more of her evenings end with something watched.
